@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Velltron Automotive Engineering Group</title>
+    <script>
+      (function () {
+        var KNOWN = [
+          'about',
+          'services',
+          'brands',
+          'facility',
+          'servicing',
+          'government-corporate',
+          'east-africa',
+          'inspections',
+          'spare-parts',
+          'transportation',
+          'contact',
+          'admin'
+        ];
+        var segs = window.location.pathname.split('/').filter(Boolean);
+        var routeIdx = -1;
+        for (var i = 0; i < segs.length; i++) {
+          if (KNOWN.indexOf(segs[i]) !== -1) {
+            routeIdx = i;
+            break;
+          }
+        }
+        var base = '';
+        var route = '/';
+        if (routeIdx !== -1) {
+          base = routeIdx > 0 ? '/' + segs.slice(0, routeIdx).join('/') : '';
+          route = '/' + segs.slice(routeIdx).join('/');
+        } else if (window.location.hostname.indexOf('.github.io') !== -1 && segs.length > 0) {
+          base = '/' + segs[0];
+        }
+        var target =
+          window.location.origin +
+          base +
+          '/?p=' +
+          encodeURIComponent(route) +
+          (window.location.hash || '');
+        window.location.replace(target);
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>

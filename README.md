@@ -1,11 +1,22 @@
-<div align="center">
+# Velltron Automotive Engineering Group
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+Static corporate website built with React, TypeScript, Vite, and Tailwind CSS.
+All enquiries and bookings run locally in the browser and send directly to WhatsApp **+256 707 989 994** (`wa.me/256707989994`) with zero backend servers, databases, or paid APIs.
 
-  <h1>Built with AI Studio</h2>
+## Local Development
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+```bash
+npm install
+npm run dev
+```
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## Production Build
 
-</div>
+```bash
+npm run build
+```
+
+The static output is generated inside `dist/` and works on any free static host without a billing card:
+
+- **GitHub Pages**: Push to the `main` branch, then open **Settings → Pages → Build and deployment → Source** and select **GitHub Actions** (uses `.github/workflows/deploy.yml`).
+- **Cloudflare Pages / Netlify / Vercel**: Connect your GitHub repository with build command `npm run build` and output directory `dist`.
